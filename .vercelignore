@@ -1,0 +1,8 @@
+# dev + internal only — never served
+serve.py
+README.md
+CONTENT-MAP.md
+.claude
+.snapshots
+_*.html
+*.md

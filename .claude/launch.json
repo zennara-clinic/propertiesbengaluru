@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "thanisandra",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["/Users/khushnood/Downloads/Subham Realty/serve.py"],
+      "port": 4173
+    }
+  ]
+}

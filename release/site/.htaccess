@@ -1,0 +1,69 @@
+# ═══════════════════════════════════════════════════════════════════
+#  Prestige Thanisandra — Khandare Realtors
+#  Static site. Works on Apache and LiteSpeed (Hostinger, cPanel,
+#  GoDaddy cPanel, most shared hosting).
+#
+#  Nothing here is required for the site to WORK — every internal link
+#  already points at a real file. This adds tidy URLs, caching and
+#  security headers on top. If your host ignores .htaccess, the site
+#  still loads.
+# ═══════════════════════════════════════════════════════════════════
+
+Options -Indexes
+DirectoryIndex index.html
+
+# ── send the bare domain to the project page ───────────────────────
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  RewriteRule ^$ /upcoming-projects-in-north-bangalore/prestige-avon-thanisandra/ [R=302,L]
+  RewriteRule ^upcoming-projects-in-north-bangalore/?$ /upcoming-projects-in-north-bangalore/prestige-avon-thanisandra/ [R=302,L]
+
+  # tidy URLs: /privacy-policy also serves /privacy-policy.html
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ /$1.html [L]
+
+  # ── force HTTPS ──────────────────────────────────────────────────
+  # Most hosts (Hostinger included) already do this in their panel.
+  # Only uncomment if yours does not, and remove it again if you get
+  # a redirect loop — that means the host terminates SSL upstream.
+  # RewriteCond %{HTTPS} !=on
+  # RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+</IfModule>
+
+# ── correct types (some hosts miss these) ──────────────────────────
+<IfModule mod_mime.c>
+  AddType video/mp4  .mp4
+  AddType image/webp .webp
+</IfModule>
+
+# ── compression ────────────────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml
+  # images and video are already compressed — re-zipping them wastes CPU
+</IfModule>
+
+# ── caching ────────────────────────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp             "access plus 1 year"
+  ExpiresByType image/png              "access plus 1 year"
+  ExpiresByType image/jpeg             "access plus 1 year"
+  ExpiresByType video/mp4              "access plus 1 year"
+  ExpiresByType text/css               "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  # HTML must never be cached hard, or edits appear not to take effect
+  ExpiresByType text/html              "access plus 0 seconds"
+</IfModule>
+
+# ── security headers ───────────────────────────────────────────────
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>

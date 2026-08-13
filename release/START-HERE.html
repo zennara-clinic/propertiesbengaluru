@@ -1,0 +1,142 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prestige Thanisandra — Upload Guide</title>
+<style>
+  :root{
+    --ink:#14171F; --muted:#5A6070; --line:#E6E0D6; --bone:#FAF8F5;
+    --navy:#0D183E; --gold:#AA8C5E; --gold-deep:#816A47; --surface:#fff;
+    --warn-bg:#FFF6E8; --warn-line:#E0B872; --ok-bg:#EEF6EF; --ok-line:#8FB99A;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --ink:#EDEFF3; --muted:#A2AABB; --line:#2A2F3C; --bone:#0F1218;
+           --surface:#161A22; --gold:#C9A874; --gold-deep:#C9A874;
+           --warn-bg:#2A2214; --warn-line:#7A6234; --ok-bg:#16241A; --ok-line:#3F6B4A; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bone);color:var(--ink);
+    font:400 16px/1.65 'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+    padding:40px 20px 80px}
+  main{max-width:760px;margin:0 auto}
+  h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 36px;font-size:1.0625rem}
+  h2{font-size:1.15rem;letter-spacing:-.01em;margin:38px 0 12px;padding-top:22px;
+     border-top:1px solid var(--line)}
+  h2 .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;
+    background:var(--navy);color:#fff;font-size:.8125rem;font-weight:600;margin-right:10px;
+    vertical-align:2px}
+  p,li{color:var(--ink)}
+  code{background:var(--surface);border:1px solid var(--line);border-radius:5px;
+    padding:1px 6px;font:500 .875em/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
+    word-break:break-word}
+  pre{background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:14px 16px;overflow-x:auto;margin:14px 0}
+  pre code{background:none;border:0;padding:0;font-size:.8125rem;line-height:1.7}
+  .box{border-radius:12px;padding:16px 18px;margin:18px 0;border:1px solid var(--line);
+    background:var(--surface)}
+  .warn{background:var(--warn-bg);border-color:var(--warn-line)}
+  .ok{background:var(--ok-bg);border-color:var(--ok-line)}
+  .box > b:first-child{display:block;margin-bottom:4px}
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9375rem}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:600;color:var(--muted);font-size:.8125rem;text-transform:uppercase;
+     letter-spacing:.06em}
+  ul,ol{padding-left:22px}
+  li{margin:6px 0}
+  .tree{font:500 .8125rem/1.75 ui-monospace,SFMono-Regular,Menlo,monospace;
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:16px 18px;overflow-x:auto;white-space:pre;margin:14px 0}
+  .tree i{color:var(--muted);font-style:normal}
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:.875rem}
+</style>
+
+<main>
+
+<h1>Prestige Thanisandra — how to put this online</h1>
+<p class="sub">Everything in the <code>site</code> folder is the website. Upload its contents and it works. No build step, no database, no server software.</p>
+
+<div class="box ok">
+<b>Before anything else</b>
+The enquiry forms are not connected yet. Someone can fill the form and see the thank-you page, but the details go nowhere — they are not emailed or stored. See step 5.
+</div>
+
+<h2><span class="n">1</span>What you upload</h2>
+<p>Open the <code>site</code> folder. Upload <b>everything inside it</b> — not the folder itself — into your hosting's web root. On Hostinger and cPanel that folder is called <code>public_html</code>.</p>
+
+<div class="tree">site/
+├── index.html            <i>sends visitors to the project page</i>
+├── .htaccess             <i>tidy URLs, caching, security</i>
+├── privacy-policy.html
+├── terms.html
+├── assets/               <i>images, video, styles, scripts</i>
+└── upcoming-projects-in-north-bangalore/
+    └── prestige-avon-thanisandra/
+        ├── index.html    <i>the landing page</i>
+        └── thank-you.html</div>
+
+<div class="box warn">
+<b>The .htaccess file may be hidden</b>
+Files starting with a dot are hidden by default. In a hosting File Manager turn on <i>Show hidden files</i> (often under Settings). On a Mac press <b>Cmd + Shift + .</b> in Finder. If you upload without it the site still works — you just lose the tidy URLs and caching.
+</div>
+
+<h2><span class="n">2</span>The address it will live at</h2>
+<p>Because of the folder structure, the page lands at:</p>
+<pre><code>yourdomain.com/upcoming-projects-in-north-bangalore/prestige-avon-thanisandra/</code></pre>
+<p>Anyone typing just <code>yourdomain.com</code> is forwarded there automatically.</p>
+
+<div class="box warn">
+<b>This must go in the web root, not a sub-folder</b>
+All the images and styles are linked from the root of the domain. If you put this inside an existing site — say <code>yourdomain.com/landing/</code> — every image and style will fail to load and the page will appear as plain text. It needs a domain or subdomain of its own.
+</div>
+
+<h2><span class="n">3</span>Uploading it</h2>
+<p><b>Hostinger / cPanel File Manager</b></p>
+<ol>
+  <li>Open <b>File Manager</b> and go into <code>public_html</code></li>
+  <li>Delete anything already there that you do not want (check first — this is not reversible)</li>
+  <li>Upload <code>prestige-thanisandra-site.zip</code></li>
+  <li>Right-click it and choose <b>Extract</b></li>
+  <li>Make sure the files land directly in <code>public_html</code>, not inside an extra <code>site</code> folder. If they do, move them up one level and delete the empty folder.</li>
+  <li>Delete the zip</li>
+</ol>
+<p><b>By FTP</b> — connect with FileZilla using the FTP details from your hosting panel, then drag everything inside <code>site</code> into <code>public_html</code>. Make sure hidden files are showing so <code>.htaccess</code> goes across.</p>
+
+<h2><span class="n">4</span>Checking it worked</h2>
+<table>
+  <tr><th>Open this</th><th>You should see</th></tr>
+  <tr><td><code>yourdomain.com</code></td><td>It jumps to the project page</td></tr>
+  <tr><td>The project page</td><td>Video playing behind the headline</td></tr>
+  <tr><td>Scroll to the bottom</td><td>Footer with the Prestige partner logo</td></tr>
+  <tr><td>Privacy Policy link</td><td>The policy page opens</td></tr>
+  <tr><td>On a phone</td><td>Sticky <i>Enquire Now / Call</i> bar at the bottom</td></tr>
+</table>
+<p>If the page loads but looks unstyled — plain black text on white, no images — the files went into a sub-folder instead of the web root. Move them up a level.</p>
+
+<h2><span class="n">5</span>Connecting the enquiry forms</h2>
+<p>This is the one thing left, and the site is not really doing its job until it is done. Right now a submitted form validates, shows the thank-you page, and discards the details.</p>
+<p>Open <code>assets/js/main.js</code>, and near the top you will find:</p>
+<pre><code>leadEndpoint: '',</code></pre>
+<p>Put your form URL between the quotes — a Formspree address, a Google Sheets webhook, or your CRM's endpoint:</p>
+<pre><code>leadEndpoint: 'https://formspree.io/f/xxxxxxxx',</code></pre>
+<p>Save, re-upload that one file, and send yourself a test enquiry to confirm it arrives. The same block also holds the phone number and the slots for Google Analytics, Google Ads and Meta Pixel IDs if you want tracking later.</p>
+
+<h2><span class="n">6</span>Making changes later</h2>
+<table>
+  <tr><th>To change</th><th>Edit</th></tr>
+  <tr><td>Any wording on the page</td><td><code>upcoming-projects-…/prestige-avon-thanisandra/index.html</code></td></tr>
+  <tr><td>Colours, sizes, spacing</td><td><code>assets/css/styles.css</code></td></tr>
+  <tr><td>Phone number, form endpoint, tracking IDs</td><td><code>assets/js/main.js</code></td></tr>
+  <tr><td>Photographs</td><td>Replace the file in <code>assets/img/</code>, keeping the same filename</td></tr>
+</table>
+<p>Upload the changed file over the old one. If you do not see the change, hold Shift and refresh — your browser is showing a cached copy.</p>
+
+<h2><span class="n">7</span>Changing the web address</h2>
+<p>The address comes from the folder names. To use a different one, rename the two folders and update the links that point at them — they appear in <code>index.html</code> at the root, in <code>.htaccess</code>, and in <code>assets/js/main.js</code>. Renaming the folders alone will break the site, so change all four places together.</p>
+
+<footer>
+  Static site — HTML, CSS and JavaScript only. No PHP, no database, no Node.<br>
+  Works on any web host. Total size roughly 5&nbsp;MB.<br>
+  Khandare Realtors Pvt Ltd · Authorised Channel Partner
+</footer>
+
+</main>
